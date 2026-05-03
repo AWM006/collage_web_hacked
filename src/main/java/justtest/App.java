@@ -7,13 +7,27 @@ public class App {
         System.out.println("\n\n\nenter your id\n exp BCA/24/0001\n");
         Scanner sc = new Scanner(System.in);
         String username = sc.next();
+
+        int startYear = 2000;
+        int endYear = 2010;
+
+        setYear checkYear = new setYear();
+        
+        if(checkYear.isyear()){  
+            System.out.println("\nenter start year->");
+            startYear = sc.nextInt();
+            System.out.println("\nenter last year->");
+            endYear = sc.nextInt();
+        }
+        
         sc.close();
 
 
-        String dateofbirth = "01/08/2006";
+         String dateofbirth = "01/01/"+startYear;
+
         int date = 01;
-        int month = 8;
-        int year = 2006;
+        int month = 01;
+        int year = startYear;
 
         checker checking = new checker();
         String cookie = null;
@@ -32,7 +46,7 @@ public class App {
                     date = 0;
                 }
                 else  {
-                    if(year < 2010){
+                    if(year < endYear){
                         System.out.println("\n\nstop for 2 minutes for server reset");
                         Thread.sleep(120000);
                         year++;
